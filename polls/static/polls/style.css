@@ -1,0 +1,96 @@
+/* ================== GLOBAL ================== */
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body.vote-bg {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ================== VOTE CARD ================== */
+.vote-card {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(12px);
+    padding: 40px;
+    width: 420px;
+    border-radius: 20px;
+    box-shadow: 0 25px 40px rgba(0,0,0,0.3);
+    transform: perspective(1000px);
+    transition: transform 0.5s ease;
+}
+
+.vote-card:hover {
+    transform: perspective(1000px) rotateX(3deg) rotateY(-3deg);
+}
+
+.vote-card h1 {
+    color: #fff;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+/* ================== CHOICES ================== */
+.choice-box {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,0.2);
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.choice-box:hover {
+    transform: translateZ(10px) scale(1.03);
+    background: rgba(255,255,255,0.3);
+}
+
+.choice-box input {
+    display: none;
+}
+
+.choice-box span {
+    color: #fff;
+    font-size: 17px;
+}
+
+.choice-box input:checked + span {
+    color: #00ffcc;
+    font-weight: bold;
+}
+
+/* ================== BUTTON ================== */
+.vote-btn {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    background: linear-gradient(135deg, #00ffcc, #00bfa5);
+    color: #003333;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.vote-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0,255,204,0.4);
+}
+
+/* ================== ERROR ================== */
+.error {
+    text-align: center;
+    color: #ffdddd;
+    background: rgba(255,0,0,0.2);
+    padding: 10px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}

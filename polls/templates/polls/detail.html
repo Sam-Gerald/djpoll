@@ -1,0 +1,33 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Vote Now</title>
+    <link rel="stylesheet" href="{% static 'polls/style.css' %}">
+</head>
+<body class="vote-bg">
+
+<div class="vote-card">
+    <h1>{{ question.question_text }}</h1>
+
+    {% if error_message %}
+        <p class="error">{{ error_message }}</p>
+    {% endif %}
+
+    <form action="{% url 'polls:vote' question.id %}" method="post">
+        {% csrf_token %}
+
+        {% for choice in question.choice_set.all %}
+        <label class="choice-box">
+            <input type="radio" name="choice" value="{{ choice.id }}">
+            <span>{{ choice.choice_text }}</span>
+        </label>
+        {% endfor %}
+
+        <button type="submit" class="vote-btn">🚀 Submit Vote</button>
+    </form>
+</div>
+
+</body>
+</html>

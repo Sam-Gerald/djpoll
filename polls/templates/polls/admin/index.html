@@ -1,0 +1,13 @@
+{% extends "admin/index.html" %}
+
+{% block content %}
+<h1>Welcome to the Polls Admin Dashboard</h1>
+
+<p>Use the links below to manage Questions and Choices:</p>
+
+<ul>
+    <li><a href="{% url 'admin:polls_question_changelist' %}">Manage Questions</a></li>
+    <li><a href="{% url 'admin:polls_choice_changelist' %}">Manage Choices</a></li>
+</ul>
+
+{% endblock %}
